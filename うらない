@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ひなの占いページ</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #ffe4ec, #e0f7ff);
+  text-align: center;
+}
+
+.container {
+  max-width: 600px;
+  margin: 50px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+h1 {
+  color: #ff6f91;
+}
+
+input, button {
+  margin: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  width: 80%;
+}
+
+button {
+  background: #ff6f91;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff3e6c;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 15px;
+}
+
+.item {
+  margin: 10px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>✨ ひなの占い ✨</h1>
+
+  <input type="text" id="name" placeholder="名前を入力してね">
+  <input type="date" id="birthday">
+  <br>
+  <button onclick="fortune()">占う！</button>
+
+  <div id="result" class="result" style="display:none;"></div>
+</div>
+
+<script>
+function getRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function fortune() {
+  const name = document.getElementById('name').value;
+  const birthday = document.getElementById('birthday').value;
+
+  if (!name || !birthday) {
+    alert('名前と誕生日を入力してね！');
+    return;
+  }
+
+  const love = ['最高！💖', 'いい感じ♡', 'ちょっと慎重に…', 'チャンスあり！✨'];
+  const study = ['集中できる日📚', '少し休憩も大事☕', 'やれば伸びる！', '復習がカギ🔑'];
+  const luck = ['大吉 🌟', '中吉 😊', '小吉 👍', 'ドキドキな日 😳'];
+  const money = ['節約すると吉💰', 'ちょっとしたラッキーあり！', '無駄遣い注意⚠️', '良い買い物ができる！'];
+
+  const resultHTML = `
+    <h2>${name} さんの占い結果✨</h2>
+    <div class="item">💖 恋愛運：${getRandom(love)}</div>
+    <div class="item">📚 勉強運：${getRandom(study)}</div>
+    <div class="item">🍀 総合運：${getRandom(luck)}</div>
+    <div class="item">💰 金運：${getRandom(money)}</div>
+  `;
+
+  const resultDiv = document.getElementById('result');
+  resultDiv.innerHTML = resultHTML;
+  resultDiv.style.display = 'block';
+}
+</script>
+
+</body>
+</html>
